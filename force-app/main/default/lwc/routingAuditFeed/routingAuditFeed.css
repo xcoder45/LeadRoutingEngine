@@ -1,0 +1,82 @@
+:host {
+    display: block;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.refresh-button {
+    margin-right: 0.25rem;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    padding: 0 0.75rem 0.75rem;
+}
+
+.kpi-card {
+    background: linear-gradient(160deg, #eef4fb, #ffffff);
+    border: 1px solid #d8e6f3;
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.kpi-card_warn {
+    background: linear-gradient(160deg, #fff7e6, #ffffff);
+    border-color: #f6dca8;
+}
+
+.kpi-card_error {
+    background: linear-gradient(160deg, #fdeeee, #ffffff);
+    border-color: #f3c8c8;
+}
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #16325c;
+}
+
+.kpi-card_warn .kpi-value {
+    color: #a96404;
+}
+
+.kpi-card_error .kpi-value {
+    color: #ba0517;
+}
+
+.kpi-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #5c5c5c;
+}
+
+.audit-table {
+    padding: 0 0.25rem 0.5rem;
+}
+
+.error-message {
+    color: #ba0517;
+    padding: 0 0.75rem 0.5rem;
+}
+
+.empty-state {
+    color: #706e6b;
+    padding: 0.5rem 0.75rem 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}

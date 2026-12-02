@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "salesforce": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@salesforce/mcp",
+        "--orgs",
+        "DEFAULT_TARGET_ORG",
+        "--toolsets",
+        "orgs,metadata,data,testing",
+        "--allow-non-ga-tools"
+      ]
+    }
+  }
+}

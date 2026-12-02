@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Cross-component events for the Lead Routing Command Center.</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>Lead, capacity or audit record that triggered the event.</description>
+        <fieldName>recordId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Event type: CAPACITY_UPDATED, REGION_FILTER_CHANGED, OVERFLOW_DRAIN_REQUESTED.</description>
+        <fieldName>actionType</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Optional region filter shared between components.</description>
+        <fieldName>regionFilter</fieldName>
+    </lightningMessageFields>
+    <masterLabel>Lead Routing Channel</masterLabel>
+</LightningMessageChannel>

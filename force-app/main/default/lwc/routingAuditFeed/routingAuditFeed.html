@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Routing Audit Feed" icon-name="standard:record_lookup">
+        <div class="card-actions" slot="actions">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh metrics"
+                title="Refresh metrics"
+                onclick={handleRefresh}
+                class="refresh-button"
+            ></lightning-button-icon>
+            <lightning-button
+                label={drainButtonLabel}
+                onclick={handleDrain}
+                disabled={isDraining}
+                variant="brand"
+            ></lightning-button>
+        </div>
+
+        <template if:true={error}>
+            <p class="error-message">{error}</p>
+        </template>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-value">{kpi.assignedToday}</span>
+                <span class="kpi-label">Assigned Today</span>
+            </div>
+            <div class="kpi-card kpi-card_warn">
+                <span class="kpi-value">{kpi.queuedOverflow}</span>
+                <span class="kpi-label">Queued Overflow</span>
+            </div>
+            <div class="kpi-card kpi-card_error">
+                <span class="kpi-value">{kpi.slaBreaches}</span>
+                <span class="kpi-label">SLA Breaches</span>
+            </div>
+        </div>
+
+        <template if:true={hasAudits}>
+            <lightning-datatable
+                key-field="id"
+                data={audits}
+                columns={columns}
+                hide-checkbox-column
+                class="audit-table"
+            ></lightning-datatable>
+        </template>
+        <template if:false={hasAudits}>
+            <p class="empty-state">No routing activity yet. New leads will appear here.</p>
+        </template>
+    </lightning-card>
+</template>

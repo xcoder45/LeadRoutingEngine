@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Immutable-style audit trail for every routing decision. One row per lead per routing attempt, including overflow and SLA escalation outcomes.</description>
+    <enableActivities>false</enableActivities>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Lead Routing Audit</label>
+    <nameField>
+        <displayFormat>LRA-{000000}</displayFormat>
+        <label>Audit Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Lead Routing Audits</pluralLabel>
+    <sharingModel>Read</sharingModel>
+</CustomObject>

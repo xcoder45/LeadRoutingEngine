@@ -1,0 +1,83 @@
+<template>
+    <lightning-card title="Rep Capacity" icon-name="standard:user">
+        <div class="region-filter" slot="actions">
+            <lightning-combobox
+                label="Region"
+                value={regionFilter}
+                options={regionOptions}
+                onchange={handleRegionChange}
+                variant="label-hidden"
+            ></lightning-combobox>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Updating capacity" size="small"></lightning-spinner>
+        </template>
+
+        <template if:true={error}>
+            <p class="error-message">{error}</p>
+        </template>
+
+        <template if:true={hasCapacities}>
+            <div class="capacity-grid">
+                <template for:each={capacities} for:item="capacity">
+                    <article key={capacity.id} class="rep-card">
+                        <div class="rep-card__header">
+                            <div>
+                                <p class="rep-name">{capacity.repName}</p>
+                                <div class="tag-row">
+                                    <lightning-badge label={capacity.region}></lightning-badge>
+                                    <lightning-badge label={capacity.industry}></lightning-badge>
+                                    <span class={capacity.stateClass}>
+                                        {capacity.availableLabel}
+                                    </span>
+                                </div>
+                            </div>
+                            <lightning-input
+                                type="toggle"
+                                label="Available"
+                                checked={capacity.isAvailable}
+                                data-id={capacity.id}
+                                onchange={handleToggle}
+                                variant="label-hidden"
+                                class="availability-toggle"
+                            ></lightning-input>
+                        </div>
+
+                        <div
+                            class="meter"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow={capacity.utilization}
+                        >
+                            <div class={capacity.barClass} style={capacity.barStyle}></div>
+                        </div>
+
+                        <div class="capacity-meta">
+                            <span>{capacity.currentAssigned} / {capacity.maxDaily} leads</span>
+                            <span class="muted">{capacity.utilization}%</span>
+                        </div>
+
+                        <lightning-input
+                            type="number"
+                            label="Max daily leads"
+                            value={capacity.maxDaily}
+                            min="0"
+                            max="10000"
+                            step="1"
+                            data-id={capacity.id}
+                            onchange={handleMaxChange}
+                            variant="label-inline"
+                            class="max-input"
+                        ></lightning-input>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={hasCapacities}>
+            <p class="empty-state">No capacity records match this region filter.</p>
+        </template>
+    </lightning-card>
+</template>

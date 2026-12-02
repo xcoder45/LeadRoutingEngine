@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: lead-routing-engine-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SFDX_DISABLE_TELEMETRY: true
+  SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+
+jobs:
+  validate-and-test:
+    name: Validate metadata and run Apex tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli
+
+      - name: Print tool versions
+        run: |
+          node --version
+          npm --version
+          sf --version
+
+      - name: Authenticate to the target org
+        run: |
+          if [ -z "$SFDX_AUTH_URL" ]; then
+            echo "::error::SFDX_AUTH_URL secret is not configured."
+            exit 1
+          fi
+          printf '%s' "$SFDX_AUTH_URL" > ./sfdx-auth-url.txt
+          sf org login sfdx-url \
+            --sfdx-url-file ./sfdx-auth-url.txt \
+            --alias ci-org \
+            --set-default
+          rm -f ./sfdx-auth-url.txt
+
+      - name: Validate deployment
+        run: |
+          sf project deploy validate \
+            --source-dir force-app \
+            --target-org ci-org \
+            --test-level NoTestRun \
+            --wait 60
+
+      - name: Deploy metadata
+        run: |
+          sf project deploy start \
+            --source-dir force-app \
+            --target-org ci-org \
+            --test-level NoTestRun \
+            --wait 60
+
+      - name: Run all Apex tests with coverage
+        run: |
+          sf apex run test \
+            --target-org ci-org \
+            --test-level RunLocalTests \
+            --code-coverage \
+            --result-format human \
+            --wait 60
+
+      - name: Assign permission set
+        run: |
+          sf org assign permset \
+            --name Lead_Routing_Admin \
+            --target-org ci-org

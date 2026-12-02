@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Tracks real-time lead capacity for a sales rep. One row per rep capacity lane, used by the routing engine for weighted round-robin assignment.</description>
+    <enableActivities>false</enableActivities>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Sales Rep Capacity</label>
+    <nameField>
+        <displayFormat>SRC-{00000}</displayFormat>
+        <label>Sales Rep Capacity Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Sales Rep Capacities</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>
